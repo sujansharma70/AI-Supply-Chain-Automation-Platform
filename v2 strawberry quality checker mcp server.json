@@ -1,0 +1,112 @@
+{
+  "name": "v2 strawberry quality checker mcp server",
+  "nodes": [
+    {
+      "parameters": {
+        "path": "c7d5becd-6722-4511-b7a1-2c1a2e79f796"
+      },
+      "type": "@n8n/n8n-nodes-langchain.mcpTrigger",
+      "typeVersion": 2,
+      "position": [
+        -128,
+        160
+      ],
+      "id": "0e0daf41-5d90-4a61-9d3d-d7dab55fec31",
+      "name": "MCP Server Trigger",
+      "webhookId": "c7d5becd-6722-4511-b7a1-2c1a2e79f796"
+    },
+    {
+      "parameters": {
+        "description": "Verify whether a strawberry shipment meets temperature quality requirements.\nUse this tool whenever the user wants to verify a strawberry shipment or\nquality claim.\nInputs:\n- person_id\n- location\n- timestamp: the DATE ONLY, in YYYY-MM-DD format (e.g. 2026-07-07).\nConvert any date the user provides (e.g. 07/07/2026, \"7th July 2026\") into this format.\n  Only the date is needed and used for verification.\nThe tool retrieves temperature sensor readings from the sensor information google sheet database,\nchecks them against storage thresholds and returns:\n- breach exist or not\n- number of rows where breaches exist\n- confidence score\n\n",
+        "workflowId": {
+          "__rl": true,
+          "value": "P7GMtNDLzTjzV7MN",
+          "mode": "list",
+          "cachedResultUrl": "/workflow/P7GMtNDLzTjzV7MN",
+          "cachedResultName": "strawberry quality checker"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "person_id": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('person_id', ``, 'number') }}",
+            "location": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('location', ``, 'string') }}",
+            "timestamp": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('timestamp', ``, 'string') }}"
+          },
+          "matchingColumns": [
+            ""
+          ],
+          "schema": [
+            {
+              "id": "person_id",
+              "displayName": "person_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "number",
+              "removed": false
+            },
+            {
+              "id": "location",
+              "displayName": "location",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            },
+            {
+              "id": "timestamp",
+              "displayName": "timestamp",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.toolWorkflow",
+      "typeVersion": 2.2,
+      "position": [
+        16,
+        400
+      ],
+      "id": "426f54fb-1d06-40ef-b377-bff23e78c98c",
+      "name": "Call 'strawberry quality checker'"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Call 'strawberry quality checker'": {
+      "ai_tool": [
+        [
+          {
+            "node": "MCP Server Trigger",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "3805b040-9ae3-4469-b0b1-efc327d7b1ba",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "b7d6ef081878626b8269b121a7cae27853f5c5133626a535d945e3aaff77948c"
+  },
+  "nodeGroups": [],
+  "id": "3PGepAMyCm0jpYEV",
+  "tags": []
+}

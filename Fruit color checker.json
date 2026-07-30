@@ -1,0 +1,82 @@
+{
+  "name": "Fruit color checker",
+  "nodes": [
+    {
+      "parameters": {
+        "path": "c84bf17f-a16b-44ed-9f30-1f410762c9ca"
+      },
+      "type": "@n8n/n8n-nodes-langchain.mcpTrigger",
+      "typeVersion": 2,
+      "position": [
+        -368,
+        -128
+      ],
+      "id": "b54a2d10-41e8-4177-8706-5c97899035de",
+      "name": "MCP Server Trigger for pineapple color checker",
+      "webhookId": "c84bf17f-a16b-44ed-9f30-1f410762c9ca"
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Get row(s) of pineapple color in different location and time",
+        "documentId": {
+          "__rl": true,
+          "value": "1VYdZe2XoSK8-lzsazESBj1j7RxRH2JtKJ_vdMws3_RY",
+          "mode": "list",
+          "cachedResultName": "pineapple_color",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1VYdZe2XoSK8-lzsazESBj1j7RxRH2JtKJ_vdMws3_RY/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 807607289,
+          "mode": "list",
+          "cachedResultName": "Pineapple List",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1VYdZe2XoSK8-lzsazESBj1j7RxRH2JtKJ_vdMws3_RY/edit#gid=807607289"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        -80,
+        16
+      ],
+      "id": "60d2af98-6759-40c9-9ee8-4a249ba353d2",
+      "name": "Get row(s) of pineapple color",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "i18HfPRJXQr6kaJl",
+          "name": "Google Sheets account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Get row(s) of pineapple color": {
+      "ai_tool": [
+        [
+          {
+            "node": "MCP Server Trigger for pineapple color checker",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "1a55f64e-9ecd-4e84-8e50-30f4aefa1c56",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "b7d6ef081878626b8269b121a7cae27853f5c5133626a535d945e3aaff77948c"
+  },
+  "nodeGroups": [],
+  "id": "1nGEAaPHRZQYiNyO",
+  "tags": []
+}

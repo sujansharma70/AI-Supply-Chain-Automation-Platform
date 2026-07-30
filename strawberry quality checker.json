@@ -1,0 +1,122 @@
+{
+  "name": "strawberry quality checker",
+  "nodes": [
+    {
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        -192,
+        -176
+      ],
+      "id": "c175d629-ff61-4bb4-83d2-d425f5c8a7f3",
+      "name": "Strawberry Quality Checker sub-work flow Trigger",
+      "alwaysOutputData": false
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1V9TgUyvgeauMEc7uZHsJnNk6W7BFk4KO-3mgZVtiajg",
+          "mode": "list",
+          "cachedResultName": "sensor information",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1V9TgUyvgeauMEc7uZHsJnNk6W7BFk4KO-3mgZVtiajg/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1V9TgUyvgeauMEc7uZHsJnNk6W7BFk4KO-3mgZVtiajg/edit#gid=0"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "person_id",
+              "lookupValue": "={{ $json.person_id }}"
+            },
+            {
+              "lookupColumn": "location",
+              "lookupValue": "={{ $json.location }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        112,
+        -272
+      ],
+      "id": "b9edc077-bbe3-4229-ba92-5b9ac2593f91",
+      "name": "Get row(s) of temperature sensor from strawberry database",
+      "alwaysOutputData": true,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "i18HfPRJXQr6kaJl",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const items = $('Get row(s) of temperature sensor from strawberry database').all();\n\n// Get the target date from your incoming node\nconst targetDate = $('Strawberry Quality Checker sub-work flow Trigger').first().json.timestamp;\n// Example: \"2026-07-07\"\n\n// Filter only rows where timestamp starts with target date\nconst filteredItems = items.filter(item => {\n  const r = item.json.body ?? item.json;\n  return r.timestamp && r.timestamp.startsWith(targetDate);\n});\n\nconst totalRows = filteredItems.length;\n\nconst thresholds = {\n  SENSOR_01: { maxTemp: 10 },\n  SENSOR_02: { maxTemp: 15 },\n  SENSOR_03: { maxTemp: 20 },\n};\n\nlet totalBreaches = 0;\n\nconst results = filteredItems.map(item => {\n  const r = item.json.body ?? item.json;\n\n  if (!r.sensor_id || r.temperature === undefined) {\n    throw new Error('Invalid payload: missing sensor_id or temperature');\n  }\n\n  const t = thresholds[r.sensor_id] ?? { maxTemp: 10 };\n\n  const breaches = [];\n\n  if (r.temperature > t.maxTemp) {\n    breaches.push(\n      `Temp ${r.temperature}°C exceeds limit of ${t.maxTemp}°C`\n    );\n    totalBreaches++;\n  }\n\n  return {\n    sensor_id: r.sensor_id,\n    location: r.location ?? 'Unknown',\n    temperature: r.temperature,\n    timestamp: r.timestamp ?? new Date().toISOString(),\n    breach: breaches.length > 0,\n    breaches\n  };\n});\n\nconst confidenceScore = totalRows > 0\n  ? (totalRows - totalBreaches) / totalRows\n  : 0;\n\nreturn [\n  {\n    json: {\n      total_rows: totalRows,\n      total_breaches: totalBreaches,\n      confidence_score: confidenceScore\n    }\n  }\n];"
+      },
+      "id": "1b00d1f7-b545-4077-9fb0-4ab93b33582b",
+      "name": "Validate & Check Thresholds",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        416,
+        -96
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Strawberry Quality Checker sub-work flow Trigger": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) of temperature sensor from strawberry database",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Validate & Check Thresholds",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) of temperature sensor from strawberry database": {
+      "main": [
+        [
+          {
+            "node": "Validate & Check Thresholds",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "f6c32f8a-e341-47ab-8e43-96a7a2fd05f2",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "b7d6ef081878626b8269b121a7cae27853f5c5133626a535d945e3aaff77948c"
+  },
+  "nodeGroups": [],
+  "id": "P7GMtNDLzTjzV7MN",
+  "tags": []
+}
